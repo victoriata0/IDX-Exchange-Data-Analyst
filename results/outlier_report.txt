@@ -1,0 +1,71 @@
+Input: output/sold_features.csv (Week 6)
+Rows: 413,853   Columns: 86
+
+TIER 1 – BUSINESS RULES (always invalid)
+   ClosePrice <= 0           0
+   LivingArea <= 0           0
+   DaysOnMarket < 0          0
+   (all 0 – these were removed in Weeks 4–5)
+   price_ratio < 0.5 or > 2 (list price entry error): 302
+   close_to_original_list_ratio < 0.5 or > 2 (list price entry error): 1,335
+   ratio_entry_error_flag: 1,343 rows (kept; ratio blanked in the filtered dataset)
+
+TIER 2 – IQR OUTLIER FLAGS (lower = Q1 - 1.5*IQR, upper = Q3 + 1.5*IQR)
+                                      Q1            Q3         IQR        lower         upper          p1           p99  below_lower  above_upper flagged_pct            use
+field                                                                                                                                                                       
+ClosePrice                    575,000.00  1,300,000.00  725,000.00  -512,500.00  2,387,500.00  203,000.00  5,550,000.00            0        30715        7.4%  flag + filter
+LivingArea                      1,248.00      2,219.00      971.00      -208.50      3,675.50      609.00      5,283.00            0        18207        4.4%  flag + filter
+DaysOnMarket                        8.00         48.00       40.00       -52.00        108.00        0.00        231.00            0        31772        7.7%  flag + filter
+price_per_sqft                    368.42        732.38      363.96      -177.52      1,278.32      161.03      1,888.35            0        17454        4.2%      flag only
+close_to_original_list_ratio        0.95          1.02        0.07         0.86          1.12        0.76          1.26        18742        19501        9.2%      flag only
+
+Note: for prices, sizes and days on market the lower bound is negative,
+so IQR only flags the high end. Those fields can't go below 0.
+
+   key_outlier_flag (any of ClosePrice, LivingArea, DaysOnMarket): 64,971 (15.7%)
+   any_outlier_flag (any of all 5 fields):                  94,634 (22.9%)
+
+   Where the ClosePrice outliers are (top 5 counties):
+     Los Angeles           9,351
+     Orange                5,567
+     Santa Clara           4,422
+     San Diego             3,739
+     San Mateo             2,185
+
+TIER 3 – FILTERED ANALYSIS DATASET
+   Full flagged dataset                                             413,853
+   Removed: outlier on ClosePrice, LivingArea or DaysOnMarket        64,971
+   Removed: older duplicate copy of a listing (Weeks 4–5 flag)          291
+   Filtered dataset                                                 348,591
+
+BEFORE vs AFTER FILTERING
+                              median_before  median_after  mean_before  mean_after  median_change_pct
+ClosePrice                       823000.000     785000.00  1193067.135  899010.599             -4.617
+LivingArea                         1643.000       1569.00     1904.507    1675.098             -4.504
+DaysOnMarket                         18.000         16.00       37.358      26.264            -11.111
+price_per_sqft                      537.485        527.26      649.705     567.814             -1.902
+close_to_original_list_ratio          0.996          1.00       55.028       0.997              0.432
+price_ratio                           1.000          1.00        1.087       1.007              0.000
+
+Written comparison
+   Size: the filtered dataset keeps 348,591 of 413,853 sales
+   (84.2%); 65,262 rows (15.8%) are left out.
+   The full dataset is saved too, with every flag, so nothing is lost.
+
+   Prices: the median close price moves from $823,000 to $785,000
+   (-4.6%), while the mean drops from $1,193,067 to $899,011
+   (-24.6%). The mean moves much more than the median
+   because a few very expensive sales (up to $989,500,000) pull the
+   mean up. That is why the dashboards should report medians.
+
+   Size and speed: median living area 1,643 -> 1,569 sq ft, median days
+   on market 18 -> 16.
+
+   Caveat: the IQR bounds are statewide. The ClosePrice upper bound
+   ($2,387,500) flags many ordinary homes in high-cost counties
+   (Los Angeles, Orange, Santa Clara, San Mateo), so for county-level
+   analysis of expensive areas, use the full flagged dataset or compute
+   IQR bounds per county.
+
+Saved: output/sold_flagged.csv  (413,853 rows x 94 columns, 8 flag columns added)
+Saved: output/sold_filtered.csv (348,591 rows)

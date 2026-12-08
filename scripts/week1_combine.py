@@ -111,12 +111,13 @@ print(f"\nSaved to {OUT_DIR}")
 #   Sold:     28 monthly files, 16,487 (202601) ... 26,487 (202405) per month
 #
 # After concatenation (all property types):
-#   Listings: 872,785 rows  (74 cols after dropping 11 duplicate '.1' cols)
+#   Listings: 884,164 rows  (74 cols after dropping 11 duplicate '.1' cols)
 #   Sold:     615,707 rows  (85 cols)
 #
 # After Residential filter:
-#   Listings: 872,785 -> 557,051 rows (63.8% kept)
+#   Listings: 884,164 -> 562,020 rows (63.6% kept)
 #   Sold:     615,707 -> 414,054 rows (67.2% kept)
 #
-# Note: CRMLSListing202401 / 202403 / 202601 were re-extracted from the Trestle
-# API (crmls_extract.py) on 2026-10-11 after the FTP copies were found truncated.
+# Note: Jan 2024 and Mar 2024 listing files re-downloaded from the FTP on
+# 2026-12-06. The FTP copy of CRMLSListing202601 is truncated (2,606 rows),
+# so the complete Jan 2026 file comes from the Trestle API (crmls_extract.py).

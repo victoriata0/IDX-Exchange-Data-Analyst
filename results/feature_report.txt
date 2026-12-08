@@ -1,0 +1,152 @@
+Loaded sold_cleaned.csv: 413,853 rows x 74 columns
+
+1. MARKET METRICS
+                                 count  missing     mean        std      min       5%      25%      50%      75%       95%          max
+price_ratio                   413853.0        0    1.087      8.930      0.0    0.920    0.976    1.000    1.020     1.110     1153.846
+close_to_original_list_ratio  413095.0      758   55.028  15361.582      0.0    0.860    0.954    0.996    1.020     1.116  9118000.000
+price_per_sqft                413619.0      234  649.705   5249.259      0.0  226.087  368.421  537.485  732.382  1216.667  1164066.852
+DaysOnMarket                  413853.0        0   37.358     53.580      0.0    1.000    8.000   18.000   48.000   132.000    12430.000
+listing_to_contract_days      413658.0      195   45.136     86.802 -36407.0    3.000   10.000   25.000   58.000   153.000    14657.000
+contract_to_close_days        413659.0      194   31.633     62.376   -331.0    7.000   21.000   29.000   36.000    64.000    36629.000
+
+Checks:
+   close_year range: 2024–2026, 28 distinct months
+   listing_to_contract_days < 0: 267 (= negative_timeline_flag rows from Weeks 4–5)
+   contract_to_close_days < 0:   239 (= purchase_after_close_flag rows from Weeks 4–5)
+
+2. SCHOOL DISTRICTS
+   937 district boundaries loaded
+   Fields in the file: ['OBJECTID', 'Year', 'FedID', 'CDCode', 'CDSCode', 'CountyName', 'DistrictName', 'DistrictType', 'GradeLow', 'GradeHigh', 'GradeLowCensus', 'GradeHighCensus', 'AssistStatus', 'CongressUS', 'SenateCA', 'AssemblyCA', 'UpdateNotes', 'EnrollTotal', 'EnrollCharter', 'EnrollNonCharter', 'AAcount', 'AApct', 'AIcount', 'AIpct', 'AScount', 'ASpct', 'FIcount', 'FIpct', 'HIcount', 'HIpct', 'PIcount', 'PIpct', 'WHcount', 'WHpct', 'MRcount', 'MRpct', 'NRcount', 'NRpct', 'ELcount', 'ELpct', 'FOScount', 'FOSpct', 'HOMcount', 'HOMpct', 'MIGcount', 'MIGpct', 'SWDcount', 'SWDpct', 'SEDcount', 'SEDpct', 'DistrctAreaSqMi', 'Shape__Area', 'Shape__Length']
+   Using name field 'DistrictName' and type field 'DistrictType'
+   District types: {'Elementary': 516, 'Unified': 345, 'High': 76}
+
+   Homes with usable coordinates: 409,512
+   Matched to a school district:  409,393 (100.0% of those)
+     in a unified district:       309,548
+     in an elementary district:   101,523
+     in a high school district:   99,471
+   No district (bad/missing coordinates or outside all boundaries): 4,460
+
+3. SAMPLE OUTPUT (new columns)
+ CloseDate  ClosePrice  ListPrice  OriginalListPrice  LivingArea  price_ratio  close_to_original_list_ratio  price_per_sqft  DaysOnMarket close_yrmo  listing_to_contract_days  contract_to_close_days        school_district
+2024-05-24    560000.0   574900.0           599000.0      1664.0        0.974                         0.935           337.0            75    2024-05                      85.0                     4.0   Desert Sands Unified
+2024-04-01   2380000.0  2298000.0          2298000.0      1252.0        1.036                         1.036          1901.0             0    2024-04                       0.0                    20.0      Palo Alto Unified
+2024-08-13    712000.0   719000.0           719000.0      1632.0        0.990                         0.990           436.0             8    2024-08                       8.0                    33.0    Ramona City Unified
+2025-07-24   1034990.0  1034990.0          1034990.0      2484.0        1.000                         1.000           417.0             1    2025-07                       1.0                   128.0        Pleasant Valley
+2025-03-13   1135000.0  1100000.0          1100000.0      1503.0        1.032                         1.032           755.0             0    2025-03                       0.0                     0.0        Alameda Unified
+2025-04-07    635000.0   649000.0           649000.0         NaN        0.978                         0.978             NaN            26    2025-04                      26.0                    53.0    Los Angeles Unified
+2024-06-13   5850000.0  4795000.0          4795000.0      3050.0        1.220                         1.220          1918.0             5    2024-06                       5.0                    29.0 Las Lomitas Elementary
+2026-04-13   1000000.0  1020000.0          1020000.0      3340.0        0.980                         0.980           299.0            28    2026-04                      29.0                    25.0   Corona-Norco Unified
+
+4. SEGMENT ANALYSIS (one row per listing, medians)
+
+By PropertyType / PropertySubType  (20 groups, top 15 shown, full table: output/week6/segment_property_type.csv)
+                                     sales  median_close_price  median_price_per_sqft  median_days_on_market  median_price_ratio  median_close_to_original  median_contract_to_close_days
+PropertyType PropertySubType                                                                                                                                                             
+Residential  SingleFamilyResidence  309302            895000.0                532.915                   17.0               1.000                     1.000                           29.0
+             Condominium             68420            628000.0                565.217                   24.0               1.000                     0.986                           28.0
+             Townhouse               24276            805000.0                562.270                   17.0               1.000                     1.000                           28.0
+             ManufacturedOnLand       5335            325000.0                225.694                   30.0               0.992                     0.970                           34.0
+             Duplex                   2252            915000.0                544.707                   21.0               0.997                     0.983                           32.0
+             StockCooperative         1662            360000.0                395.917                   20.0               0.996                     0.985                           45.0
+             Cabin                     470            238000.0                287.758                   47.5               0.964                     0.913                           30.0
+             Triplex                   333           1105000.0                465.000                   30.0               0.980                     0.973                           36.0
+             MixedUse                  206            700000.0                435.540                   52.0               0.965                     0.933                           32.0
+             Quadruplex                141           1250500.0                370.123                   34.0               0.965                     0.944                           36.0
+             BoatSlip                   82            184500.0               1750.000                   27.0               0.948                     0.940                           17.0
+             OwnYourOwn                 57            275000.0                507.042                   42.0               0.987                     0.948                           29.0
+             ManufacturedHome           40            287500.0                183.121                   42.5               0.985                     0.950                           30.0
+             MobileHome                 37            555000.0                656.805                   48.0               0.942                     0.940                            7.0
+             Loft                       28            687500.0                515.079                   22.0               1.000                     0.982                           33.5
+
+By county (counties with 100+ sales)  (38 groups, top 20 shown, full table: output/week6/segment_county.csv)
+                  sales  median_close_price  median_price_per_sqft  median_days_on_market  median_price_ratio  median_close_to_original  median_contract_to_close_days
+CountyOrParish                                                                                                                                                        
+Los Angeles      102674            900000.0                608.553                   19.0               1.000                     1.000                           30.0
+Riverside         57283            600000.0                321.199                   30.0               1.000                     0.986                           29.0
+San Diego         51136            899000.0                591.334                   15.0               1.000                     0.992                           26.0
+Orange            46565           1175000.0                672.842                   14.0               1.000                     0.995                           29.0
+San Bernardino    38515            530000.0                332.120                   25.0               1.000                     0.992                           32.0
+Alameda           19523           1135000.0                700.935                   14.0               1.021                     1.020                           23.0
+Contra Costa      18810            820000.0                520.616                   14.0               1.000                     1.000                           23.0
+Santa Clara       18451           1600000.0                966.495                   10.0               1.022                     1.024                           24.0
+Ventura           12870            869250.0                516.055                   28.0               1.000                     0.990                           24.0
+San Mateo          7277           1700000.0               1051.829                   12.0               1.013                     1.013                           23.0
+San Luis Obispo    5989            865000.0                533.870                   18.0               0.996                     0.983                           30.0
+Butte              4126            399000.0                267.348                   23.0               1.000                     0.982                           30.0
+Monterey           3987            910000.0                592.611                   19.0               0.994                     0.980                           29.0
+Kern               3644            369000.0                228.455                   27.0               1.000                     0.985                           32.0
+Santa Cruz         2998           1200000.0                736.405                   18.0               1.000                     0.983                           25.0
+Merced             2561            415000.0                257.720                   23.0               1.000                     0.985                           29.0
+Santa Barbara      2043            715000.0                426.076                   15.0               1.000                     0.994                           30.0
+Lake               1789            310000.0                213.450                   52.0               0.977                     0.940                           31.0
+San Joaquin        1740            640000.0                316.856                   23.0               1.000                     0.985                           29.0
+Solano             1550            568000.0                338.946                   22.0               1.000                     1.000                           26.0
+
+By county / MLS area (areas with 100+ sales)  (570 groups, top 15 shown, full table: output/week6/segment_county_mls_area.csv)
+                                                     sales  median_close_price  median_price_per_sqft  median_days_on_market  median_price_ratio  median_close_to_original  median_contract_to_close_days
+CountyOrParish MLSAreaMajor                                                                                                                                                                              
+Riverside      SRCAR - Southwest Riverside County    20163            585000.0                293.565                   23.0               1.000                     0.997                           31.0
+Santa Clara    699 - Not Defined                     17125           1610000.0                975.369                    9.0               1.025                     1.026                           24.0
+San Mateo      699 - Not Defined                      6831           1732888.0               1059.269                   12.0               1.013                     1.014                           23.0
+Riverside      252 - Riverside                        5248            655250.0                379.352                   20.0               1.000                     1.000                           31.0
+Monterey       699 - Not Defined                      3863            915000.0                593.462                   19.0               0.994                     0.980                           28.0
+Riverside      248 - Corona                           3322            756348.0                396.956                   21.0               1.000                     0.996                           30.0
+Los Angeles    LAC - Lancaster                        3056            475000.0                270.874                   25.0               1.000                     1.000                           34.0
+San Bernardino VIC - Victorville                      2917            438000.0                237.741                   25.0               1.000                     1.000                           34.0
+               274 - San Bernardino                   2880            500000.0                352.756                   20.0               1.000                     1.000                           33.0
+Riverside      263 - Banning/Beaumont/Cherry Valley   2879            499900.0                259.633                   30.0               1.000                     0.992                           34.0
+Santa Cruz     699 - Not Defined                      2835           1190000.0                743.100                   17.0               1.000                     0.984                           25.0
+San Bernardino 686 - Ontario                          2619            650528.0                417.661                   19.0               1.000                     1.000                           32.0
+Riverside      259 - Moreno Valley                    2618            555000.0                312.180                   18.0               1.000                     1.000                           33.0
+San Bernardino 264 - Fontana                          2533            649900.0                360.111                   18.0               1.000                     1.000                           32.0
+Riverside      699 - Not Defined                      2491            545000.0                297.261                   27.0               1.000                     0.991                           31.0
+
+By school district – highest median price (districts with 100+ sales)  (338 groups, top 15 shown, full table: output/week6/segment_school_district.csv)
+                              sales  median_close_price  median_price_per_sqft  median_days_on_market  median_price_ratio  median_close_to_original  median_contract_to_close_days
+school_district                                                                                                                                                                   
+Hillsborough City Elementary    159           5350000.0               1482.248                   11.0               1.000                     1.000                           20.0
+Rancho Santa Fe Elementary      242           4995000.0               1022.849                   38.0               0.956                     0.930                           28.5
+Saratoga Union Elementary       278           4250000.0               1479.605                   10.0               1.022                     1.022                           25.0
+Los Altos Elementary            549           4200000.0               1720.903                    8.0               1.019                     1.022                           21.0
+Portola Valley Elementary       110           4012500.0               1351.229                   26.0               0.983                     0.974                           24.5
+Las Lomitas Elementary          230           3585000.0               1447.763                   12.0               1.000                     1.000                           21.0
+Palo Alto Unified               814           3450000.0               1783.979                    9.0               1.018                     1.021                           21.0
+Menlo Park City Elementary      353           3450000.0               1694.760                   11.0               1.003                     1.003                           21.0
+Beverly Hills Unified           525           3334500.0               1192.591                   39.0               0.965                     0.949                           29.0
+Manhattan Beach Unified         722           3300000.0               1396.064                   15.0               0.988                     0.981                           30.0
+Cupertino Union                1198           2962500.0               1514.132                    8.0               1.059                     1.061                           23.0
+San Marino Unified              272           2900000.0               1031.643                   18.0               1.006                     1.005                           27.0
+Burlingame Elementary           303           2800000.0               1375.401                   10.0               1.016                     1.025                           21.0
+Laguna Beach Unified            793           2750000.0               1466.420                   35.0               0.968                     0.948                           30.0
+Los Gatos Union Elementary      488           2722500.0               1230.264                   12.0               1.000                     1.000                           23.0
+
+Top 10 by sales volume – ListOfficeName  (full table: output/week6/segment_list_office.csv)
+                                                       units sales_volume  median_close_price  median_days_on_market
+ListOfficeName                                                                                                      
+Compass                                                29089     53942.2M           1350000.0                   14.0
+Coldwell Banker Realty                                 18674     31063.7M           1195000.0                   16.0
+Keller Williams Realty                                  8113      8350.3M            870000.0                   15.0
+Berkshire Hathaway HomeServices California Properties   5473      8209.1M            950000.0                   23.0
+Intero Real Estate Services                             4520      7445.6M           1375000.0                   11.0
+Coldwell Banker West                                    2631      6889.8M            825000.0                   15.0
+First Team Real Estate                                  5791      6516.8M            960000.0                   13.0
+The Agency                                              2705      6242.8M           1670000.0                   17.0
+Pacific Sotheby's Int'l Realty                          1665      5018.7M           1650000.0                   18.0
+Real Broker                                             4714      4949.7M            845000.0                   15.0
+
+Top 10 by sales volume – BuyerOfficeName  (full table: output/week6/segment_buyer_office.csv)
+                                                       units sales_volume  median_close_price  median_days_on_market
+BuyerOfficeName                                                                                                     
+Compass                                                27158     49320.8M           1325000.0                   14.0
+Coldwell Banker Realty                                 14949     25643.9M           1195000.0                   16.0
+Keller Williams Realty                                  6367      8078.9M            835000.0                   17.0
+Berkshire Hathaway HomeServices California Properties   4252      6336.5M            975000.0                   20.0
+Real Broker                                             6161      6276.4M            800000.0                   18.0
+Intero Real Estate Services                             3663      5789.5M           1340000.0                   12.0
+First Team Real Estate                                  5232      5709.2M            900000.0                   14.0
+NONMEMBER MRML                                          8816      5615.4M            504098.0                   26.0
+The Agency                                              2532      5601.1M           1536560.0                   19.0
+eXp Realty of California Inc                            5270      5502.3M            835000.0                   19.0
+
+5. SAVED output/sold_features.csv: 413,853 rows x 86 columns (12 new)

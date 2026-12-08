@@ -1,17 +1,15 @@
 
-==============================================================================
 1. PROPERTY TYPES FOUND (raw monthly files, before filtering)
-==============================================================================
                      Listing    Sold  Sold_%  Listing_%
 PropertyType                                           
-Residential           557051  414054   67.25      63.82
-ResidentialLease      182490  140960   22.89      20.91
-Land                   54904   20038    3.25       6.29
-ManufacturedInPark     24940   16706    2.71       2.86
-ResidentialIncome      31754   16476    2.68       3.64
-CommercialSale         11418    3843    0.62       1.31
-CommercialLease         7614    3216    0.52       0.87
-BusinessOpportunity     2614     414    0.07       0.30
+Residential           562020  414054   67.25      63.57
+ResidentialLease      184044  140960   22.89      20.82
+Land                   57623   20038    3.25       6.52
+ManufacturedInPark     25291   16706    2.71       2.86
+ResidentialIncome      32513   16476    2.68       3.68
+CommercialSale         11952    3843    0.62       1.35
+CommercialLease         7936    3216    0.52       0.90
+BusinessOpportunity     2785     414    0.07       0.31
 
 Filtering logic applied (week1_combine.py):
     sold     = sold[sold['PropertyType'] == 'Residential']
@@ -23,12 +21,10 @@ different fundamentals and would distort for-sale home price analysis.
 Only exact matches of 'Residential' are kept, so any malformed value
 (e.g. from a truncated download) is excluded automatically.
 
-==============================================================================
 2. DATASET STRUCTURE
-==============================================================================
 SOLD: 414,054 rows x 85 columns
   PropertyType values after filter: ['Residential']
-LISTINGS: 557,051 rows x 74 columns
+LISTINGS: 562,020 rows x 74 columns
   PropertyType values after filter: ['Residential']
 
 Sold column data types:
@@ -126,9 +122,7 @@ Market-analysis fields (58): ['Flooring', 'ViewYN', 'WaterfrontYN', 'BasementYN'
 
 Metadata fields (27): ['ListingKey', 'ListAgentEmail', 'ListAgentFirstName', 'ListAgentLastName', 'ListOfficeName', 'BuyerOfficeName', 'CoListOfficeName', 'ListAgentFullName', 'CoListAgentFirstName', 'CoListAgentLastName', 'BuyerAgentMlsId', 'BuyerAgentFirstName', 'BuyerAgentLastName', 'ListingKeyNumeric', 'MlsStatus', 'BuilderName', 'BuyerOfficeAOR', 'ListingId', 'CoBuyerAgentFirstName', 'BusinessType', 'latfilled', 'lonfilled', 'source_file', 'BuyerAgentAOR', 'ListAgentAOR', 'OriginatingSystemName', 'OriginatingSystemSubName']
 
-==============================================================================
 3. MISSING VALUE REPORT – SOLD
-==============================================================================
                               null_count  null_pct    dtype  over_90pct  core_field decision
 AboveGradeFinishedArea            414054    100.00  float64        True       False     DROP
 CoveredSpaces                     414054    100.00  float64        True       False     DROP
@@ -218,93 +212,89 @@ ListingContractDate                    1      0.00   object       False        T
 
 Columns >90% null (15): ['AboveGradeFinishedArea', 'CoveredSpaces', 'TaxAnnualAmount', 'TaxYear', 'ElementarySchoolDistrict', 'FireplacesTotal', 'MiddleOrJuniorSchoolDistrict', 'BusinessType', 'WaterfrontYN', 'BelowGradeFinishedArea', 'BasementYN', 'LotSizeDimensions', 'BuilderName', 'BuildingAreaTotal', 'CoBuyerAgentFirstName']
 
-==============================================================================
 3b. MISSING VALUE REPORT – LISTINGS
-==============================================================================
                               null_count  null_pct    dtype  over_90pct  core_field decision
-TaxAnnualAmount                   557051    100.00  float64        True       False     DROP
-AboveGradeFinishedArea            557051    100.00  float64        True       False     DROP
-MiddleOrJuniorSchoolDistrict      557051    100.00  float64        True       False     DROP
-FireplacesTotal                   557051    100.00  float64        True       False     DROP
-TaxYear                           557051    100.00  float64        True       False     DROP
-CoveredSpaces                     557051    100.00  float64        True       False     DROP
-BusinessType                      557051    100.00  float64        True       False     DROP
-ElementarySchoolDistrict          557051    100.00  float64        True       False     DROP
-BelowGradeFinishedArea            553885     99.43  float64        True       False     DROP
-CoBuyerAgentFirstName             540966     97.11   object        True       False     DROP
-BuilderName                       531093     95.34   object        True       False     DROP
-LotSizeDimensions                 528036     94.79   object        True       False     DROP
-BuyerAgencyCompensation           515554     92.55  float64        True       False     DROP
-BuyerAgencyCompensationType       515543     92.55   object        True       False     DROP
-BuildingAreaTotal                 508143     91.22  float64        True       False     DROP
-ElementarySchool                  490361     88.03   object       False       False     KEEP
-MiddleOrJuniorSchool              490313     88.02   object       False       False     KEEP
-HighSchool                        469530     84.29   object       False       False     KEEP
-CoListAgentFirstName              432739     77.68   object       False       False     KEEP
-CoListAgentLastName               432326     77.61   object       False       False     KEEP
-CoListOfficeName                  432247     77.60   object       False       False     KEEP
-ClosePrice                        394126     70.75  float64       False        True     KEEP
-BuyerOfficeAOR                    393411     70.62   object       False       False     KEEP
-BuyerOfficeName                   382530     68.67   object       False       False     KEEP
-BuyerAgentFirstName               380958     68.39   object       False       False     KEEP
-BuyerAgentMlsId                   380481     68.30   object       False       False     KEEP
-BuyerAgentLastName                380185     68.25   object       False       False     KEEP
-CloseDate                         373329     67.02   object       False        True     KEEP
-SubdivisionName                   351641     63.13   object       False       False     KEEP
-AssociationFeeFrequency           318919     57.25   object       False       False     KEEP
-PurchaseContractDate              276654     49.66   object       False        True     KEEP
-MainLevelBedrooms                 254137     45.62  float64       False       False     KEEP
-HighSchoolDistrict                167303     30.03   object       False       False     KEEP
-AssociationFee                    134064     24.07  float64       False       False     KEEP
-Stories                            97071     17.43  float64       False       False     KEEP
-AttachedGarageYN                   96588     17.34   object       False       False     KEEP
-Latitude                           80669     14.48  float64       False        True     KEEP
-Longitude                          80669     14.48  float64       False        True     KEEP
-MLSAreaMajor                       75902     13.63   object       False       False     KEEP
-Levels                             60223     10.81   object       False       False     KEEP
-LotSizeAcres                       45814      8.22  float64       False        True     KEEP
-LotSizeSquareFeet                  45108      8.10  float64       False       False     KEEP
-LotSizeArea                        44935      8.07  float64       False       False     KEEP
-NewConstructionYN                  38505      6.91   object       False       False     KEEP
-GarageSpaces                       30536      5.48  float64       False       False     KEEP
-ContractStatusChangeDate            5978      1.07   object       False       False     KEEP
-ListAgentFirstName                  4346      0.78   object       False       False     KEEP
-ListAgentEmail                      1511      0.27   object       False       False     KEEP
-PropertySubType                     1279      0.23   object       False        True     KEEP
-StreetNumberNumeric                  971      0.17  float64       False       False     KEEP
-YearBuilt                            906      0.16  float64       False        True     KEEP
-OriginalListPrice                    811      0.15  float64       False        True     KEEP
-UnparsedAddress                      784      0.14   object       False        True     KEEP
-LivingArea                           542      0.10  float64       False        True     KEEP
-FireplaceYN                          581      0.10   object       False       False     KEEP
-City                                 562      0.10   object       False        True     KEEP
-BedroomsTotal                        147      0.03  float64       False        True     KEEP
+AboveGradeFinishedArea            562020    100.00  float64        True       False     DROP
+FireplacesTotal                   562020    100.00  float64        True       False     DROP
+TaxYear                           562020    100.00  float64        True       False     DROP
+BusinessType                      562020    100.00  float64        True       False     DROP
+CoveredSpaces                     562020    100.00  float64        True       False     DROP
+TaxAnnualAmount                   562020    100.00  float64        True       False     DROP
+ElementarySchoolDistrict          562020    100.00  float64        True       False     DROP
+MiddleOrJuniorSchoolDistrict      562020    100.00  float64        True       False     DROP
+BelowGradeFinishedArea            558832     99.43  float64        True       False     DROP
+CoBuyerAgentFirstName             546753     97.28   object        True       False     DROP
+BuilderName                       535907     95.35   object        True       False     DROP
+LotSizeDimensions                 532696     94.78   object        True       False     DROP
+BuildingAreaTotal                 512360     91.16  float64        True       False     DROP
+ElementarySchool                  494854     88.05   object       False       False     KEEP
+MiddleOrJuniorSchool              494806     88.04   object       False       False     KEEP
+BuyerAgencyCompensation           483027     85.94  float64       False       False     KEEP
+BuyerAgencyCompensationType       483007     85.94   object       False       False     KEEP
+HighSchool                        473888     84.32   object       False       False     KEEP
+CoListAgentFirstName              436630     77.69   object       False       False     KEEP
+CoListAgentLastName               436215     77.62   object       False       False     KEEP
+CoListOfficeName                  436120     77.60   object       False       False     KEEP
+ClosePrice                        408745     72.73  float64       False        True     KEEP
+BuyerOfficeAOR                    407634     72.53   object       False       False     KEEP
+BuyerOfficeName                   396704     70.59   object       False       False     KEEP
+BuyerAgentFirstName               395160     70.31   object       False       False     KEEP
+BuyerAgentMlsId                   394549     70.20   object       False       False     KEEP
+BuyerAgentLastName                394411     70.18   object       False       False     KEEP
+CloseDate                         387366     68.92   object       False        True     KEEP
+SubdivisionName                   355049     63.17   object       False       False     KEEP
+AssociationFeeFrequency           321990     57.29   object       False       False     KEEP
+PurchaseContractDate              285156     50.74   object       False        True     KEEP
+MainLevelBedrooms                 256834     45.70  float64       False       False     KEEP
+HighSchoolDistrict                168951     30.06   object       False       False     KEEP
+AssociationFee                    135545     24.12  float64       False       False     KEEP
+Stories                            98538     17.53  float64       False       False     KEEP
+AttachedGarageYN                   97814     17.40   object       False       False     KEEP
+Latitude                           80374     14.30  float64       False        True     KEEP
+Longitude                          80374     14.30  float64       False        True     KEEP
+MLSAreaMajor                       76436     13.60   object       False       False     KEEP
+Levels                             61111     10.87   object       False       False     KEEP
+LotSizeAcres                       46155      8.21  float64       False        True     KEEP
+LotSizeSquareFeet                  45459      8.09  float64       False       False     KEEP
+LotSizeArea                        45284      8.06  float64       False       False     KEEP
+NewConstructionYN                  38675      6.88   object       False       False     KEEP
+GarageSpaces                       31029      5.52  float64       False       False     KEEP
+ContractStatusChangeDate            6288      1.12   object       False       False     KEEP
+ListAgentFirstName                  4426      0.79   object       False       False     KEEP
+ListAgentEmail                      1525      0.27   object       False       False     KEEP
+PropertySubType                     1295      0.23   object       False        True     KEEP
+StreetNumberNumeric                  984      0.18  float64       False       False     KEEP
+YearBuilt                            943      0.17  float64       False        True     KEEP
+OriginalListPrice                    810      0.14  float64       False        True     KEEP
+UnparsedAddress                      792      0.14   object       False        True     KEEP
+FireplaceYN                          592      0.11   object       False       False     KEEP
+City                                 580      0.10   object       False        True     KEEP
+LivingArea                           561      0.10  float64       False        True     KEEP
+BedroomsTotal                        149      0.03  float64       False        True     KEEP
 ListAgentFullName                     97      0.02   object       False       False     KEEP
-StateOrProvince                       52      0.01   object       False       False     KEEP
-BathroomsTotalInteger                 54      0.01  float64       False        True     KEEP
-ListAgentLastName                     41      0.01   object       False       False     KEEP
-PostalCode                            13      0.00   object       False        True     KEEP
-source_file                            0      0.00   object       False       False     KEEP
-CountyOrParish                         0      0.00   object       False        True     KEEP
-PropertyType                           0      0.00   object       False        True     KEEP
-MlsStatus                              0      0.00   object       False       False     KEEP
-ListPrice                              0      0.00  float64       False        True     KEEP
+BathroomsTotalInteger                 55      0.01  float64       False        True     KEEP
+StateOrProvince                       55      0.01   object       False       False     KEEP
+ListAgentLastName                     42      0.01   object       False       False     KEEP
 DaysOnMarket                           0      0.00    int64       False        True     KEEP
-ListOfficeName                         0      0.00   object       False       False     KEEP
-ListingId                              0      0.00   object       False       False     KEEP
-ListingKey                             0      0.00    int64       False        True     KEEP
+PropertyType                           0      0.00   object       False        True     KEEP
+PostalCode                            13      0.00   object       False        True     KEEP
+ListPrice                              0      0.00  float64       False        True     KEEP
 ListingKeyNumeric                      0      0.00    int64       False       False     KEEP
-ParkingTotal                          16      0.00  float64       False       False     KEEP
+ListOfficeName                         0      0.00   object       False       False     KEEP
 ListingContractDate                    0      0.00   object       False        True     KEEP
+CountyOrParish                         0      0.00   object       False        True     KEEP
+MlsStatus                              0      0.00   object       False       False     KEEP
+ParkingTotal                          20      0.00  float64       False       False     KEEP
+ListingKey                             0      0.00    int64       False        True     KEEP
+ListingId                              0      0.00   object       False       False     KEEP
+source_file                            0      0.00   object       False       False     KEEP
 
-Columns >90% null (15): ['TaxAnnualAmount', 'AboveGradeFinishedArea', 'MiddleOrJuniorSchoolDistrict', 'FireplacesTotal', 'TaxYear', 'CoveredSpaces', 'BusinessType', 'ElementarySchoolDistrict', 'BelowGradeFinishedArea', 'CoBuyerAgentFirstName', 'BuilderName', 'LotSizeDimensions', 'BuyerAgencyCompensation', 'BuyerAgencyCompensationType', 'BuildingAreaTotal']
+Columns >90% null (13): ['AboveGradeFinishedArea', 'FireplacesTotal', 'TaxYear', 'BusinessType', 'CoveredSpaces', 'TaxAnnualAmount', 'ElementarySchoolDistrict', 'MiddleOrJuniorSchoolDistrict', 'BelowGradeFinishedArea', 'CoBuyerAgentFirstName', 'BuilderName', 'LotSizeDimensions', 'BuildingAreaTotal']
 
 Decision rule: drop columns >90% null UNLESS they are core market fields;
 core fields are kept even if partially missing.
 
-==============================================================================
 4. NUMERIC DISTRIBUTION SUMMARY – SOLD (Residential)
-==============================================================================
                           count        mean         std     min        1%         5%        25%     median         75%         95%         99%           max  extreme_low_n  extreme_high_n  extreme_low_cut  extreme_high_cut
 ClosePrice             414052.0  1193864.08  6290122.12     0.0  202302.0  340000.00  575000.00  823000.00  1300000.00  2850000.00  5575000.00  9.895000e+08              0           13251      -1600000.00        3475000.00
 ListPrice              414054.0  1140462.08  1359496.95   525.0  214900.0  347000.00  576167.00  815000.00  1295000.00  2850000.00  5700000.00  1.375000e+08              0           13653      -1580332.00        3451499.00
@@ -332,11 +322,9 @@ Suspicious values to handle in cleaning:
 
 Plots saved to output/eda/plots
 
-==============================================================================
 5. EDA QUESTIONS
-==============================================================================
 Q1. Residential vs. other property type share (raw sold files):
-    Residential = 67.2% of sold records, 63.8% of listing records
+    Residential = 67.2% of sold records, 63.6% of listing records
 
 Q2. Close price:  median $823,000   mean $1,193,864
     (mean > median → right-skewed by luxury sales)
@@ -383,10 +371,8 @@ Napa                116      830000.0   1065604.0
 Contra Costa      18816      820000.0   1128613.0
 San Benito          830      779000.0    838663.0
 
-==============================================================================
 6. SAVE FILTERED DATASETS
-==============================================================================
 Sold:     dropped ['AboveGradeFinishedArea', 'CoveredSpaces', 'TaxAnnualAmount', 'TaxYear', 'ElementarySchoolDistrict', 'FireplacesTotal', 'MiddleOrJuniorSchoolDistrict', 'BusinessType', 'WaterfrontYN', 'BelowGradeFinishedArea', 'BasementYN', 'LotSizeDimensions', 'BuilderName', 'BuildingAreaTotal', 'CoBuyerAgentFirstName'] -> 70 cols, 414,054 rows
-Listings: dropped ['TaxAnnualAmount', 'AboveGradeFinishedArea', 'MiddleOrJuniorSchoolDistrict', 'FireplacesTotal', 'TaxYear', 'CoveredSpaces', 'BusinessType', 'ElementarySchoolDistrict', 'BelowGradeFinishedArea', 'CoBuyerAgentFirstName', 'BuilderName', 'LotSizeDimensions', 'BuyerAgencyCompensation', 'BuyerAgencyCompensationType', 'BuildingAreaTotal'] -> 59 cols, 557,051 rows
+Listings: dropped ['AboveGradeFinishedArea', 'FireplacesTotal', 'TaxYear', 'BusinessType', 'CoveredSpaces', 'TaxAnnualAmount', 'ElementarySchoolDistrict', 'MiddleOrJuniorSchoolDistrict', 'BelowGradeFinishedArea', 'CoBuyerAgentFirstName', 'BuilderName', 'LotSizeDimensions', 'BuildingAreaTotal'] -> 61 cols, 562,020 rows
 Saved: output/sold_residential_filtered.csv
 Saved: output/listings_residential_filtered.csv

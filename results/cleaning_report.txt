@@ -80,34 +80,34 @@ LISTINGS
 
 2. Dropped 6 redundant columns: ['MlsStatus', 'ListAgentFirstName', 'ListAgentLastName', 'ListingKeyNumeric', 'LotSizeArea', 'ListAgentEmail']
 
-3. Stripped whitespace in 31 text columns; 0 empty strings -> NaN
+3. Stripped whitespace in 32 text columns; 0 empty strings -> NaN
    Converted Y/N fields to boolean: ['AttachedGarageYN', 'FireplaceYN', 'NewConstructionYN']
 
 5. Invalid numeric values (removed):
    ClosePrice <= 0                    0
    ListPrice <= 0                     0
-   LivingArea <= 0                  366
+   LivingArea <= 0                  375
    DaysOnMarket < 0                  29
    BedroomsTotal < 0                  0
    BathroomsTotalInteger < 0          0
 
 6. Date consistency flags (rows kept):
    listing_after_close_flag          74  (0.01%)
-   purchase_after_close_flag        229  (0.04%)
+   purchase_after_close_flag        262  (0.05%)
    negative_timeline_flag           274  (0.05%)
 
 7. Geographic data quality (rows kept, flagged):
-   missing_coords_flag           80,646  (14.49%)
-   zero_coords_flag                  65  (0.01%)
-   positive_longitude_flag           73  (0.01%)
-   out_of_state_coords_flag         230  (0.04%)
+   missing_coords_flag           80,352  (14.31%)
+   zero_coords_flag                  64  (0.01%)
+   positive_longitude_flag           75  (0.01%)
+   out_of_state_coords_flag         240  (0.04%)
    state_centroid_flag                1  (0.00%)
-   invalid_coords_flag           80,942  (14.54%)
-   Records with usable coordinates for maps: 475,714
+   invalid_coords_flag           80,657  (14.36%)
+   Records with usable coordinates for maps: 480,959
    Months with >5% missing coordinates (source-data gap):
-     CRMLSListing202401.csv            26.3%
+     CRMLSListing202401.csv            24.6%
      CRMLSListing202402.csv            26.6%
-     CRMLSListing202403.csv            36.0%
+     CRMLSListing202403.csv            28.0%
      CRMLSListing202404.csv            30.7%
      CRMLSListing202405.csv            50.4%
      CRMLSListing202406.csv            79.9%
@@ -116,15 +116,15 @@ LISTINGS
    -> For maps, aggregate by PostalCode (present on 99.99% of rows) instead of plotting points.
 
 8. Duplicate ListingKeys (rows kept, flagged):
-   ListingKeys appearing more than once      158
-   duplicate_listingkey_flag (older copies)     160
-   Unique listings after removing flagged copies: 556,496
+   ListingKeys appearing more than once      157
+   duplicate_listingkey_flag (older copies)     159
+   Unique listings after removing flagged copies: 561,457
 
 ROW COUNTS
-   Start (Residential, with mortgage rates)        557,051
-   Removed: invalid numeric values (any rule)          395
-   Final cleaned rows                              556,656
-   Columns: 65
+   Start (Residential, with mortgage rates)        562,020
+   Removed: invalid numeric values (any rule)          404
+   Final cleaned rows                              561,616
+   Columns: 67
 
 DATA TYPE CONFIRMATION (key fields)
 CloseDate                   datetime64[ns]
